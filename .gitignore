@@ -1,0 +1,22 @@
+# Builds
+/dist/
+/pyramid
+*.exe
+
+# Local data: never commit
+config.json
+config.json.bak
+claims.json
+covered.json
+resolved.jsonl
+audit.log*
+*.log
+*.log.1
+*.csv
+*.pdf
+*.zip
+.env*
+
+/webtest/out/
+/themes-archive/
+.DS_Store

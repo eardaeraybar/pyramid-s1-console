@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="calm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pyramid</title>
+<link rel="icon" type="image/svg+xml" href="logo.svg">
+<link rel="stylesheet" href="app.css">
+<script src="theme.js"></script>
+</head>
+<body>
+<div class="app">
+  <nav class="rail" aria-label="Main navigation">
+    <div class="rail-brand">
+      <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="var(--accent)"/><path d="M15.1 6.2L5 22.4L15.1 26.4Z" fill="var(--on-accent)" opacity=".62"/><path d="M16.9 6.2L27 22.4L16.9 26.4Z" fill="var(--on-accent)"/></svg>
+      <div><b>Pyramid</b><small>Unified alert triage</small></div>
+    </div>
+    <div class="rail-sec">Monitor</div>
+    <a href="#dashboard" data-page="dashboard">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+      <span>Dashboard</span></a>
+    <a href="#reports" data-page="reports">
+      <svg viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 17v-3M12 17v-6M16 17v-2"/></svg>
+      <span>Reports</span></a>
+    <a href="#alerts" data-page="alerts">
+      <svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+      <span>Alerts</span><b class="nb" id="nbAlerts"></b></a>
+    <a href="#entities" data-page="entities">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
+      <span>Entities</span></a>
+    <div class="rail-sec">Administration</div>
+    <a href="#sources" data-page="sources">
+      <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="1.5"/><rect x="3" y="13" width="18" height="7" rx="1.5"/><path d="M7 7.5h.01M7 16.5h.01"/></svg>
+      <span>Sources</span><b class="nb err" id="nbSrc"></b></a>
+    <a href="#audit" data-page="audit">
+      <svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      <span>Audit log</span></a>
+    <a href="#settings" data-page="settings">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      <span>Settings</span></a>
+    <div class="rail-foot" id="railFoot"></div>
+  </nav>
+
+  <div class="shell">
+    <header class="appbar">
+      <div class="crumbs"><span>Pyramid</span><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg><b id="crumb">Alerts</b></div>
+      <span class="env" id="env" hidden>Demo data</span>
+      <div class="sp"></div>
+      <div class="health" id="health"></div>
+      <div class="refresh" title="Source polling interval — the view updates automatically">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+        <span class="cd" id="cd">–</span>
+        <select id="interval" aria-label="Polling interval"></select>
+      </div>
+      <button class="btn icon" data-act="refresh" title="Poll all sources now (R)">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg>
+      </button>
+      <div class="progress"><i id="prog"></i></div>
+    </header>
+    <div class="banner" id="banner" hidden></div>
+
+    <div class="pages">
+      <!-- ================= Alerts ================= -->
+      <section class="page" id="page-alerts">
+        <div class="phead">
+          <div><h1>Alerts</h1><p>Open SentinelOne threats and alerts</p></div>
+          <div class="phead-r"><span class="muted small" id="upd"></span><button class="btn" data-act="csv">
+            <svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Export CSV</button></div>
+        </div>
+        <div class="overview">
+          <div class="sevstrip card" id="sevstrip"></div>
+          <div class="histo card">
+            <div class="card-h"><b>Activity</b><span class="muted">Last 24 hours · by last seen</span></div>
+            <div class="histo-b" id="histo"></div>
+            <div class="histo-x" id="histoX"></div>
+          </div>
+        </div>
+        <div class="views" id="views" role="tablist"></div>
+        <div class="fbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="q" placeholder="Search title, host, IP, user, category, hash…" autocomplete="off" spellcheck="false">
+            <kbd>/</kbd>
+          </div>
+          <div class="facets" id="facets"></div>
+          <div class="chips" id="chips"></div>
+          <div class="sp"></div>
+          <button class="btn" id="grpBtn" data-act="grp-mode" title="Show records with the same source, title, host and status as one row">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="13" width="18" height="5" rx="1"/></svg>Group repeats</button>
+          <button class="btn" data-act="cols" title="Choose columns">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/></svg>Columns</button>
+        </div>
+        <div class="bulk" id="bulk" hidden>
+          <svg viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></svg>
+          <span><b id="selN">0</b> selected</span>
+          <button class="btn" data-act="assign-sel" title="Assign to yourself (take) or to a SentinelOne user (A)">Assign…</button>
+          <button class="btn" data-act="status-sel" title="New, In progress, or Resolved (close with verdict) (C)">Status…</button>
+          <button class="btn" data-act="fetch-sel" title="Pull the files of the selected SentinelOne threats from their endpoints, then download them as one zip">Fetch files…</button>
+          <button class="btn danger" data-act="mitigate-sel" title="Kill, quarantine, remediate or un-quarantine SentinelOne threats">Mitigate…</button>
+          <button class="btn ghost" data-act="clear-sel">Clear selection</button>
+        </div>
+        <div class="split" id="split">
+          <div class="gridcol">
+            <div class="gridwrap" id="gridwrap">
+              <table class="grid"><thead id="thead"></thead><tbody id="rows"></tbody></table>
+              <div class="empty" id="empty" hidden></div>
+            </div>
+            <div class="pager" id="pager"></div>
+          </div>
+          <aside class="detail" id="detail" hidden></aside>
+        </div>
+      </section>
+
+      <!-- ================= Dashboard ================= -->
+      <section class="page" id="page-dashboard" hidden>
+        <div class="phead">
+          <div><h1>Dashboard</h1><p>Open SentinelOne workload, ownership and throughput</p></div>
+          <div class="phead-r"><span class="muted small" id="dUpd"></span></div>
+        </div>
+        <div class="dash" id="dash"></div>
+      </section>
+
+      <!-- ================= Entities ================= -->
+      <section class="page" id="page-reports" hidden>
+        <div class="phead"><div><h1>Reports</h1><p class="muted">Closing performance and SLA compliance · <span id="repRange"></span></p></div>
+          <div class="sp"></div>
+          <div class="seg noprint" id="repDays"><button data-act="rep-days" data-v="7">7 days</button><button data-act="rep-days" data-v="14">14 days</button><button data-act="rep-days" data-v="30">30 days</button></div>
+          <a class="btn noprint" id="repCsv" download>Summary CSV</a><a class="btn noprint" id="repRec" download>Records CSV</a>
+          <button class="btn primary noprint" data-act="rep-print">Print / PDF</button></div>
+        <div class="dash" id="rep"></div>
+      </section>
+      <section class="page" id="page-entities" hidden>
+        <div class="phead"><div><h1>Entities</h1><p>Hosts, IP addresses and users with open records</p></div></div>
+        <div class="fbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="eq" placeholder="Filter entities…" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="sp"></div><span class="muted small" id="eCount"></span>
+        </div>
+        <div class="gridwrap"><table class="grid"><thead><tr>
+          <th>Entity</th><th>Type</th><th>Sources</th><th class="num">Open records</th><th>Highest severity</th><th>Last seen</th><th class="num">Actions</th>
+        </tr></thead><tbody id="erows"></tbody></table></div>
+      </section>
+
+      <!-- ================= Sources ================= -->
+      <section class="page" id="page-sources" hidden>
+        <div class="phead"><div><h1>Sources</h1><p>SentinelOne connection health, polling status and permissions</p></div>
+          <div class="phead-r"><button class="btn" data-act="refresh">Poll all now</button></div></div>
+        <div class="gridwrap auto"><table class="grid srctbl"><thead><tr>
+          <th>Source</th><th>Endpoint</th><th>Status</th><th class="num">Open records</th><th>Last poll</th><th class="num">Duration</th><th>Actions</th><th></th>
+        </tr></thead><tbody id="srows"></tbody></table></div>
+        <div class="phead"><div><h2>Notification channels</h2><p>Webhooks for new records and SLA breaches; they work while the service runs, with or without a browser open</p></div></div>
+        <div class="gridwrap auto" id="nbox"></div>
+      </section>
+
+      <!-- ================= Audit ================= -->
+      <section class="page" id="page-audit" hidden>
+        <div class="phead"><div><h1>Audit log</h1><p>Every action taken from this console — take, release, assign, status, close, mitigate, note and file fetch — plus auto-close runs</p></div>
+          <div class="phead-r"><button class="btn" data-act="audit-csv" title="Download the filtered records as CSV">
+            <svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Export CSV</button>
+            <button class="btn" data-act="audit-reload">Reload</button></div></div>
+        <div class="fbar">
+          <div class="search">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input id="aq" placeholder="Filter by record, source, client, note…" autocomplete="off" spellcheck="false">
+          </div>
+          <div class="afilters" id="afilters"></div>
+          <div class="sp"></div>
+          <button class="btn" data-act="acols" title="Choose columns">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16"/></svg>Columns</button>
+        </div>
+        <div class="gridwrap"><table class="grid"><thead id="ahead"></thead><tbody id="arows"></tbody></table><div class="empty" id="aEmpty" hidden></div></div>
+        <div class="pager" id="apager"></div>
+      </section>
+
+      <!-- ================= Settings ================= -->
+      <section class="page" id="page-settings" hidden>
+        <div class="phead"><div><h1>Settings</h1><p>Appearance and data refresh. Appearance is stored in this browser.</p></div></div>
+        <div class="settings" id="settings"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<div class="pop" id="pop" hidden></div>
+<div class="modal-wrap" id="modal" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>

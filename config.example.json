@@ -1,0 +1,32 @@
+{
+  "listen": "127.0.0.1",
+  "port": 8765,
+  "refresh_interval": 30,
+  "open_browser": true,
+
+  "sla": {
+    "critical": { "take": 15,  "close": 240 },
+    "high":     { "take": 60,  "close": 1440 },
+    "medium":   { "take": 480, "close": 4320 }
+  },
+
+  "test_sites": [],
+  "close_guard": { "bulk_threshold": 10, "critical": true, "min_note": 0 },
+
+  "notify": {
+    "console_url": "",
+    "webhooks": []
+  },
+
+  "sources": {
+    "sentinelone": {
+      "url": "https://TENANT.sentinelone.net",
+      "token_store": "sentinelone",
+      "incident_statuses": "unresolved,in_progress",
+      "include_star_alerts": false,
+      "site_ids": "",
+      "limit": 500,
+      "actions_enabled": true
+    }
+  }
+}
